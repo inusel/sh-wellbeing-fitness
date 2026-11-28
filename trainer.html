@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>트레이너 상세 | S&amp;H 웰빙피트니스</title>
+<meta name="description" content="S&H 웰빙피트니스 트레이너 상세 소개">
+<meta property="og:title" content="트레이너 상세 | S&amp;H 웰빙피트니스">
+<meta property="og:description" content="S&H 웰빙피트니스 트레이너 상세 소개">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="trainers.js"></script>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="S&H 웰빙피트니스 홈"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 50 L66 116 L100 60 L134 116 L162 50" stroke="#1DA1E0" stroke-width="14"/><circle cx="38" cy="26" r="11" fill="#1DA1E0"/><circle cx="162" cy="26" r="11" fill="#1DA1E0"/><path d="M14 46 L62 46 M138 46 L186 46" stroke="#1DA1E0" stroke-width="7"/><path d="M10 36 L10 56 M66 36 L66 56 M134 36 L134 56 M190 36 L190 56" stroke="#1DA1E0" stroke-width="7"/><circle cx="100" cy="36" r="6" fill="#C8A35A"/></g></svg><span><b>S&amp;H 웰빙피트니스</b><small>WELL-BEING FITNESS</small></span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#event">이벤트</a>
+      <a href="index.html#program">프로그램</a>
+      <a href="facility.html">시설</a>
+      <a class="on" href="trainers.html">트레이너</a>
+      <a href="pbm.html">PBM 리커버리</a>
+      <a href="index.html#price">이용 안내</a>
+      <a href="index.html#contact">오시는 길</a>
+    </nav>
+    <div class="hd-r"><a class="lang" href="en.html" lang="en">EN</a><a class="btn btn-sky btn-sm" href="index.html#contact">체험·상담 문의</a>
+    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button></div>
+  </div>
+</header>
+
+<section class="sec" style="padding-top:60px">
+  <div class="wrap">
+    <p style="margin-bottom:22px"><a href="trainers.html" style="font-weight:800;color:var(--sky)">← 트레이너 목록</a></p>
+    <div class="tnote" id="tnote" hidden>이 트레이너의 이름·사진·경력은 준비 중입니다.</div>
+    <div class="td" id="td"></div>
+    <div class="tnav" id="tnav"></div>
+  </div>
+</section>
+<script>
+(function(){
+  const T=window.SH_TRAINERS, CAT=window.SH_CAT, S=window.SH_SILHOUETTE, ph=v=>!v||/〔/.test(v);
+  const no=(new URLSearchParams(location.search).get('no')||'01').padStart(2,'0');
+  let i=T.findIndex(t=>t.no===no); if(i<0)i=0; const t=T[i];
+  const c=v=>ph(v)?' class="ph"':'';
+  document.title=(ph(t.name)?'트레이너 '+t.no:t.name)+' | S&H 웰빙피트니스';
+  if(ph(t.name)) document.getElementById('tnote').hidden=false;
+  document.getElementById('td').innerHTML=`
+    <div class="photo">${t.photo?`<img src="${t.photo}" alt="${t.name}">`:S}</div>
+    <div>
+      <span class="eyebrow">TRAINER ${t.no}${t.cat?' · '+(CAT[t.cat]||''):''}</span>
+      <div class="role" style="font-weight:800;color:var(--sky)"><span${c(t.role)}>${t.role}</span></div>
+      <h1><span${c(t.name)}>${t.name}</span> <small style="font-size:18px;color:var(--sub);font-weight:600"${c(t.nameEn)}>${t.nameEn}</small></h1>
+      <div class="quote"><span${c(t.quote)}>“${t.quote}”</span></div>
+      <h2>전문 분야</h2><div class="tags" style="display:flex;gap:8px;flex-wrap:wrap">${t.specialties.map(s=>`<span class="chip" style="color:#0B6C99;background:var(--sky2);border:0"><span${c(s)}>${s}</span></span>`).join('')}</div>
+      <div class="two">
+        <div><h2>자격 · 학력</h2><ul>${t.certs.map(s=>`<li${c(s)}>${s}</li>`).join('')}</ul></div>
+        <div><h2>경력</h2><ul>${t.career.map(s=>`<li${c(s)}>${s}</li>`).join('')}</ul></div>
+      </div>
+      <h2>대표 프로그램</h2><div class="prog">${t.programs.map(p=>`<div><b${c(p.t)}>${p.t}</b><span${c(p.d)}>${p.d}</span></div>`).join('')}</div>
+      <h2>상담 가능 시간</h2><ul><li${c(t.schedule)}>${t.schedule}</li></ul>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:26px">
+        <a class="btn btn-sky" data-link="tel" href="index.html#contact">📞 이 트레이너와 상담하기</a>
+        <a class="btn btn-talk" data-link="talk" href="index.html#contact">💬 네이버 톡톡</a>
+      </div>
+    </div>`;
+  const p=T[(i+T.length-1)%T.length], n=T[(i+1)%T.length];
+  const nm=x=>ph(x.name)?'트레이너 '+x.no:x.name;
+  document.getElementById('tnav').innerHTML=`<a href="trainer.html?no=${p.no}">← ${nm(p)}</a><a href="trainers.html">전체 목록</a><a href="trainer.html?no=${n.no}">${nm(n)} →</a>`;
+  if(window.SH_CONFIG){ const C=window.SH_CONFIG; document.querySelectorAll('#td [data-link="tel"]').forEach(a=>a.href='tel:'+C.phone.replace(/[^0-9+]/g,'')); document.querySelectorAll('#td [data-link="talk"]').forEach(a=>{a.href=C.talk;a.target='_blank';a.rel='noopener';}); }
+})();
+</script>
+
+<footer class="ft">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html"><svg style="width:54px;height:35px" viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 50 L66 116 L100 60 L134 116 L162 50" stroke="#1DA1E0" stroke-width="14"/><circle cx="38" cy="26" r="11" fill="#1DA1E0"/><circle cx="162" cy="26" r="11" fill="#1DA1E0"/><path d="M14 46 L62 46 M138 46 L186 46" stroke="#1DA1E0" stroke-width="7"/><path d="M10 36 L10 56 M66 36 L66 56 M134 36 L134 56 M190 36 L190 56" stroke="#1DA1E0" stroke-width="7"/><circle cx="100" cy="36" r="6" fill="#C8A35A"/></g></svg><span><b>S&amp;H 웰빙피트니스</b><small>WELL-BEING FITNESS</small></span></a>
+      <div class="info">
+        <span>대표 <b data-cfg="ceo">〔대표자명〕</b></span><span>사업자등록번호 <b data-cfg="bizNo">〔사업자등록번호〕</b></span><br>
+        <span>주소 <b data-cfg="address">〔주소〕</b></span><span>전화 <b data-cfg-phone>〔전화번호〕</b></span>
+      </div>
+      <small>© <span id="year">2026</span> S&amp;H WELL-BEING FITNESS. All rights reserved.</small>
+    </div>
+    <div class="links"><a href="index.html">홈</a><a href="facility.html">시설</a><a href="trainers.html">트레이너</a><a href="pbm.html">PBM 리커버리</a><a href="index.html#contact">오시는 길</a><a href="en.html">English</a><a data-link="blog" href="#">블로그</a></div>
+  </div>
+</footer>
+<nav class="mbar" aria-label="빠른 문의">
+  <a class="t" data-link="tel" href="index.html#contact">📞 전화</a>
+  <a class="k" data-link="talk" href="index.html#contact">💬 톡톡 상담</a>
+  <a class="r" href="index.html#contact">체험·상담 문의</a>
+</nav>
+</body>
+</html>
